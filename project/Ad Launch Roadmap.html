@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Your Ad Launch Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream: #FFFFFF;
+    --paper: #FAFAF8;
+    --ink: #0A0A0A;
+    --ink-soft: #3D3D3D;
+    --muted: #8A8A8A;
+    --line: #E5E5E3;
+    --line-soft: #EFEFEE;
+    --clay: #2E8B57;
+    --clay-deep: #1F6940;
+    --clay-bg: #E5F1E9;
+    --clay-soft: #6FB587;
+    --sage: #5C6B4A;
+  }
+  html, body { background: var(--cream); color: var(--ink); }
+  body {
+    font-family: 'Geist', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 400;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: 'ss01', 'ss02';
+  }
+  .serif { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-style: normal; letter-spacing: -0.01em; }
+  .mono  { font-family: 'Geist Mono', ui-monospace, Menlo, monospace; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
+
+  /* ─── Top bar ─── */
+  .topbar {
+    border-bottom: 1px solid var(--line);
+    padding: 18px 0;
+    background: var(--cream);
+    position: sticky; top: 0; z-index: 10;
+    backdrop-filter: blur(8px);
+    background: rgba(255, 255, 255, 0.85);
+  }
+  .topbar .container { display: flex; align-items: center; }
+  .brand {
+    display: flex; align-items: baseline;
+  }
+  .brand-name {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 26px;
+    line-height: 1;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .brand-divider {
+    width: 1px;
+    height: 18px;
+    background: var(--line);
+    margin: 0 16px;
+    align-self: center;
+  }
+  .brand-doc {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--clay);
+    font-weight: 500;
+  }
+
+  /* ─── Hero ─── */
+  .hero { padding: 100px 0 80px; border-bottom: 1px solid var(--line); }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--clay); margin-bottom: 32px;
+  }
+  .eyebrow::before {
+    content: ''; width: 24px; height: 1px; background: var(--clay);
+  }
+  h1.headline {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(48px, 7vw, 88px);
+    line-height: 0.98; letter-spacing: -0.02em;
+    max-width: 920px;
+    margin-bottom: 28px;
+  }
+  h1.headline em { font-style: italic; color: var(--clay); }
+  .lede {
+    font-size: 21px; line-height: 1.45; max-width: 640px;
+    color: var(--ink-soft);
+  }
+  .hero-stats {
+    margin-top: 64px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+    border-top: 1px solid var(--line);
+    padding-top: 32px;
+  }
+  .hero-stat .k {
+    font-family: 'Instrument Serif', serif;
+    font-size: 44px; line-height: 1;
+    color: var(--ink);
+  }
+  .hero-stat .v {
+    margin-top: 8px;
+    font-size: 13px; color: var(--muted);
+    max-width: 240px; line-height: 1.45;
+  }
+
+  /* ─── Section ─── */
+  section { padding: 96px 0; border-bottom: 1px solid var(--line); }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 40px; margin-bottom: 56px; flex-wrap: wrap; }
+  .section-num {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px; letter-spacing: 0.1em; color: var(--clay);
+    text-transform: uppercase;
+  }
+  h2.title {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(36px, 4.4vw, 56px);
+    line-height: 1.02; letter-spacing: -0.015em;
+    max-width: 640px;
+  }
+  h2.title em { font-style: italic; color: var(--clay); }
+  .section-sub {
+    font-size: 16px; color: var(--ink-soft); max-width: 380px;
+    line-height: 1.5;
+  }
+
+  /* ─── Funnel ─── */
+  .funnel {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  .funnel-step {
+    padding: 28px 24px 28px 0;
+    border-left: 1px solid var(--line);
+    padding-left: 24px;
+    position: relative;
+  }
+  .funnel-step:first-child { border-left-color: var(--clay); }
+  .funnel-step .num {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px; color: var(--clay);
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+  .funnel-step .pname {
+    font-family: 'Instrument Serif', serif;
+    font-size: 28px; line-height: 1.05;
+    margin-bottom: 12px;
+  }
+  .funnel-step .pwhat {
+    font-size: 13px; color: var(--ink-soft);
+    line-height: 1.5;
+  }
+  .funnel-arrow {
+    position: absolute; right: -8px; top: 30px;
+    width: 16px; height: 16px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--clay);
+  }
+
+  .funnel-foot {
+    margin-top: 40px;
+    padding: 20px 24px;
+    background: var(--clay-bg);
+    border-radius: 4px;
+    display: flex; align-items: center; gap: 16px;
+    font-size: 14px; color: var(--ink);
+  }
+  .funnel-foot .pill {
+    background: var(--clay); color: var(--paper);
+    padding: 4px 10px; border-radius: 999px;
+    font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* ─── Phases ─── */
+  .phases {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .phase {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 28px 22px;
+    border-radius: 4px;
+    display: flex; flex-direction: column;
+    min-height: 400px;
+  }
+  .phase .pweeks {
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .phase .pnum {
+    font-family: 'Instrument Serif', serif;
+    font-size: 48px; line-height: 1;
+    color: var(--clay);
+    margin-bottom: 6px;
+  }
+  .phase .pttl {
+    font-family: 'Instrument Serif', serif;
+    font-size: 26px; line-height: 1.05;
+    margin-bottom: 14px;
+  }
+  .phase .pdesc {
+    font-size: 13px; color: var(--ink-soft);
+    line-height: 1.5;
+    margin-bottom: 18px;
+  }
+  .phase .plist {
+    list-style: none;
+    border-top: 1px solid var(--line-soft);
+    padding-top: 14px;
+  }
+  .phase .plist li {
+    font-size: 12.5px;
+    padding: 5px 0;
+    color: var(--ink);
+    display: flex; align-items: flex-start; gap: 8px;
+    line-height: 1.4;
+  }
+  .phase .plist li::before {
+    content: ''; width: 5px; height: 5px;
+    border-radius: 50%; background: var(--clay);
+    margin-top: 7px; flex-shrink: 0;
+  }
+
+  /* metric groups inside Measure phase */
+  .mg-wrap {
+    margin-top: 0;
+    border-top: 1px solid var(--line-soft);
+    padding-top: 14px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .mg-group { display: flex; flex-direction: column; gap: 4px; }
+  .mg-head {
+    font-family: 'Geist Mono', monospace;
+    font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 3px;
+  }
+  .mg-row {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 11.5px;
+    line-height: 1.3;
+  }
+  .mg-dot {
+    width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+  }
+  .mg-dot.red   { background: #D63D3D; }
+  .mg-dot.green { background: #4A9D5F; }
+  .mg-label { color: var(--ink); flex: 1; }
+  .mg-target {
+    font-family: 'Geist Mono', monospace;
+    color: var(--clay);
+    font-size: 10.5px;
+    font-weight: 500;
+  }
+  .mg-foot {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 13.5px;
+    line-height: 1.35;
+    color: var(--ink-soft);
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+    margin-top: 4px;
+  }
+  .mg-foot b { color: var(--clay); font-style: normal; font-family: 'Geist', sans-serif; font-weight: 600; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* Optimize phase: red → green fix cards */
+  .fix-list {
+    border-top: 1px solid var(--line-soft);
+    padding-top: 14px;
+    display: flex; flex-direction: column;
+    gap: 14px;
+  }
+  .fix-item {
+    display: grid;
+    grid-template-columns: 16px 1fr;
+    gap: 10px;
+    align-items: stretch;
+  }
+  .fix-track {
+    display: flex; flex-direction: column;
+    align-items: center; gap: 3px;
+    padding-top: 4px;
+  }
+  .fix-track-line {
+    width: 1px; flex: 1;
+    background: var(--line);
+    min-height: 10px;
+  }
+  .fix-content {
+    display: flex; flex-direction: column;
+    gap: 4px;
+    padding-bottom: 2px;
+  }
+  .fix-was {
+    font-size: 11px;
+    color: var(--muted);
+    text-decoration: line-through;
+    text-decoration-color: rgba(214, 61, 61, 0.5);
+    line-height: 1.3;
+  }
+  .fix-becomes {
+    font-size: 12.5px;
+    color: var(--ink);
+    line-height: 1.35;
+    font-weight: 500;
+  }
+
+  /* red/green sample inside Measure phase */
+  .rg-sample {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line-soft);
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .rg-row {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 11.5px;
+  }
+  .rg-dot {
+    width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0;
+    box-shadow: 0 0 0 2px rgba(0,0,0,0.04);
+  }
+  .rg-dot.red   { background: #D63D3D; }
+  .rg-dot.green { background: #4A9D5F; }
+  .rg-label { color: var(--ink-soft); flex: 1; }
+  .rg-val { font-family: 'Geist Mono', monospace; color: var(--muted); font-size: 10.5px; }
+
+  /* Your turn callout */
+  .your-turn {
+    margin-top: 32px;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 4px;
+    padding: 36px 40px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 36px;
+    align-items: center;
+  }
+  .your-turn .yt-left {
+    display: flex; flex-direction: column; gap: 12px;
+    min-width: 180px;
+  }
+  .your-turn .yt-tag {
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--clay-soft);
+    background: rgba(111, 181, 135, 0.18);
+    padding: 6px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+    align-self: flex-start;
+  }
+  .your-turn .yt-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 40px;
+    line-height: 1;
+    color: var(--paper);
+  }
+  .your-turn .yt-title em { color: var(--clay-soft); font-style: italic; }
+  .your-turn .yt-body {
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: rgba(250, 246, 236, 0.85);
+  }
+  .your-turn .yt-body b { color: var(--paper); font-weight: 500; }
+  .your-turn .yt-body p + p { margin-top: 12px; }
+
+  /* ─── Calculator ─── */
+  .calc {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 56px;
+    align-items: start;
+  }
+  .calc-inputs {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 32px;
+  }
+  .calc-inputs h3 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 22px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .input-row { margin-bottom: 22px; }
+  .input-row:last-child { margin-bottom: 0; }
+  .input-row label {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 10px;
+    font-size: 13px;
+  }
+  .input-row label .lk { color: var(--ink); font-weight: 500; }
+  .input-row label .lv {
+    font-family: 'Geist Mono', monospace;
+    font-size: 14px; font-weight: 500;
+    color: var(--clay);
+  }
+  .input-row input[type=range] {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 4px;
+    background: var(--line);
+    border-radius: 2px; outline: none;
+  }
+  .input-row input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--clay);
+    cursor: pointer;
+    border: 3px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--clay);
+  }
+  .input-row input[type=range]::-moz-range-thumb {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--clay);
+    cursor: pointer;
+    border: 3px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--clay);
+  }
+  .preset-row {
+    display: flex; gap: 8px;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .preset-btn {
+    flex: 1;
+    background: transparent;
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    font-family: inherit;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .preset-btn:hover { border-color: var(--clay); color: var(--clay); }
+  .preset-btn.active {
+    border-color: var(--clay); color: var(--paper); background: var(--clay);
+  }
+
+  .calc-output {
+    display: flex; flex-direction: column; gap: 1px;
+    background: var(--line-soft);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .out-row {
+    background: var(--paper);
+    padding: 20px 28px;
+    display: grid; grid-template-columns: 1fr auto; gap: 24px;
+    align-items: center;
+  }
+  .out-row.big { padding: 28px; background: var(--ink); color: var(--paper); }
+  .out-row.big .ok { color: rgba(250, 246, 236, 0.55); }
+  .out-row.big .ov { color: var(--paper); }
+  .out-row.feature { background: var(--clay-bg); }
+  .out-row .ok {
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .out-row .ok-main { font-size: 14px; font-weight: 500; }
+  .out-row .ok-sub { font-size: 11px; color: var(--muted); }
+  .out-row.big .ok-sub { color: rgba(250, 246, 236, 0.55); }
+  .out-row .ov {
+    font-family: 'Instrument Serif', serif;
+    font-size: 32px;
+    line-height: 1;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .out-row.big .ov { font-size: 52px; }
+
+  .calc-foot {
+    margin-top: 24px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ─── Scenarios ─── */
+  .scenarios {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--line-soft);
+  }
+  .scn {
+    background: var(--paper);
+    padding: 36px 32px;
+    display: flex; flex-direction: column;
+  }
+  .scn.featured { background: var(--ink); color: var(--paper); }
+  .scn .label {
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .scn.featured .label { color: var(--clay-soft); }
+  .scn .name {
+    font-family: 'Instrument Serif', serif;
+    font-size: 32px; line-height: 1.05;
+    margin-bottom: 6px;
+  }
+  .scn .tag {
+    font-size: 13px; color: var(--ink-soft);
+    margin-bottom: 28px;
+  }
+  .scn.featured .tag { color: rgba(250, 246, 236, 0.65); }
+  .scn .iputs {
+    border-top: 1px solid var(--line-soft);
+    padding-top: 20px;
+    margin-bottom: 24px;
+  }
+  .scn.featured .iputs { border-top-color: rgba(255,255,255,0.12); }
+  .scn .iputs div {
+    display: flex; justify-content: space-between;
+    font-size: 13px;
+    padding: 5px 0;
+  }
+  .scn .iputs div span:first-child { color: var(--muted); }
+  .scn.featured .iputs div span:first-child { color: rgba(250, 246, 236, 0.5); }
+  .scn .iputs div span:last-child { font-family: 'Geist Mono', monospace; font-size: 13px; }
+
+  .scn .opts {
+    margin-top: auto;
+    border-top: 1px solid var(--line-soft);
+    padding-top: 20px;
+  }
+  .scn.featured .opts { border-top-color: rgba(255,255,255,0.12); }
+  .scn .opts .big {
+    font-family: 'Instrument Serif', serif;
+    font-size: 48px; line-height: 1;
+    color: var(--clay);
+    margin-bottom: 4px;
+  }
+  .scn.featured .opts .big { color: var(--clay-soft); }
+  .scn .opts .biglabel { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+  .scn.featured .opts .biglabel { color: rgba(250, 246, 236, 0.6); }
+  .scn .opts .extras { display: flex; gap: 16px; }
+  .scn .opts .extras > div { flex: 1; }
+  .scn .opts .extras .ex-v {
+    font-size: 18px; font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .scn .opts .extras .ex-l {
+    font-size: 11px; color: var(--muted);
+    margin-top: 2px;
+  }
+  .scn.featured .opts .extras .ex-l { color: rgba(250, 246, 236, 0.55); }
+
+  /* ─── Engine ─── */
+  .engine {
+    background: var(--ink); color: var(--paper);
+    border-bottom: none;
+    margin-top: -1px;
+  }
+  .engine .container { max-width: 1100px; }
+  .engine .eyebrow { color: var(--clay-soft); }
+  .engine .eyebrow::before { background: var(--clay-soft); }
+  .engine h2.title {
+    color: var(--paper);
+    font-size: clamp(44px, 6vw, 80px);
+    max-width: 900px;
+  }
+  .engine h2.title em { color: var(--clay-soft); }
+  .engine-sub {
+    font-size: 18px; color: rgba(250, 246, 236, 0.7);
+    max-width: 620px; margin-top: 28px;
+    line-height: 1.5;
+  }
+  .engine-math {
+    margin-top: 64px;
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+  .em-step {
+    padding: 28px 20px;
+    border-right: 1px solid rgba(255,255,255,0.12);
+    position: relative;
+  }
+  .em-step:last-child { border-right: none; }
+  .em-step .em-k {
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(250, 246, 236, 0.5);
+    margin-bottom: 14px;
+  }
+  .em-step .em-v {
+    font-family: 'Instrument Serif', serif;
+    font-size: 40px; line-height: 1;
+    color: var(--paper);
+    margin-bottom: 8px;
+  }
+  .em-step .em-v.accent { color: var(--clay-soft); }
+  .em-step .em-d {
+    font-size: 12px; color: rgba(250, 246, 236, 0.6);
+    line-height: 1.4;
+  }
+  .engine-foot {
+    margin-top: 56px;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 64px;
+    align-items: end;
+  }
+  .engine-quote {
+    font-family: 'Instrument Serif', serif;
+    font-size: 28px; line-height: 1.25;
+    font-style: italic;
+    color: var(--paper);
+  }
+  .engine-quote::before {
+    content: '"'; font-size: 64px;
+    color: var(--clay-soft);
+    line-height: 0;
+    vertical-align: -16px;
+    margin-right: 8px;
+  }
+  .engine-sig {
+    text-align: right;
+    font-size: 12px; color: rgba(250, 246, 236, 0.5);
+    letter-spacing: 0.06em; text-transform: uppercase;
+    line-height: 1.8;
+  }
+
+  /* ─── Footer / FAQ ─── */
+  .faq { padding: 96px 0; }
+  .faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 56px; }
+  .faq-item h4 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 22px;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .faq-item p { font-size: 14px; color: var(--ink-soft); line-height: 1.55; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 32px 0;
+    font-size: 12px; color: var(--muted);
+  }
+  footer .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+
+  /* responsive */
+  @media (max-width: 1000px) {
+    .phases { grid-template-columns: repeat(2, 1fr); }
+    .your-turn { grid-template-columns: 1fr; gap: 20px; }
+  }
+  @media (max-width: 900px) {
+    .container { padding: 0 24px; }
+    .funnel, .scenarios, .engine-math, .faq-grid, .engine-foot { grid-template-columns: 1fr; }
+    .phases { grid-template-columns: 1fr; }
+    .calc { grid-template-columns: 1fr; gap: 32px; }
+    .hero-stats { grid-template-columns: 1fr; gap: 24px; }
+    .funnel-step { border-left: none; border-top: 1px solid var(--line); padding: 24px 0 0; }
+    .funnel-step:first-child { border-top-color: var(--clay); }
+    .em-step { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .em-step:last-child { border-bottom: none; }
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+
+<script type="text/babel">
+
+
+const { useState, useMemo, useEffect } = React;
+
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "ticketPrice": 7000,
+  "targetRevenue": 1000000,
+  "agencyName": "Clinic IQ",
+  "clientName": "CLIENT EXPECTATIONS",
+  "showAccent": true
+} /*EDITMODE-END*/;
+
+const fmtMoney = (n, decimals = 0) => {
+  if (!isFinite(n)) return "$0";
+  return "$" + Math.round(n).toLocaleString("en-US", { maximumFractionDigits: decimals });
+};
+const fmtNum = (n, decimals = 1) => {
+  if (!isFinite(n)) return "0";
+  return n.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+};
+
+// Core math used everywhere
+function calc({ dailySpend, cpa, showRate, closeRate, ticketPrice }) {
+  const weeklySpend = dailySpend * 7;
+  const monthlySpend = dailySpend * 30;
+  const annualSpend = dailySpend * 365;
+
+  const consultsWeek = weeklySpend / cpa;
+  const consultsMonth = monthlySpend / cpa;
+  const showsWeek = consultsWeek * (showRate / 100);
+  const salesWeek = showsWeek * (closeRate / 100);
+  const salesMonth = salesWeek * 4.333;
+  const salesYear = salesWeek * 52;
+
+  const revWeek = salesWeek * ticketPrice;
+  const revMonth = salesMonth * ticketPrice;
+  const revYear = salesYear * ticketPrice;
+  const profit = revYear - annualSpend;
+  const roas = revYear / annualSpend;
+
+  return {
+    weeklySpend, monthlySpend, annualSpend,
+    consultsWeek, consultsMonth, showsWeek,
+    salesWeek, salesMonth, salesYear,
+    revWeek, revMonth, revYear, profit, roas
+  };
+}
+
+// ─── Components ────────────────────────────────────────────────────────────
+
+function TopBar({ agency, client }) {
+  return (
+    <div className="topbar">
+      <div className="container">
+        <div className="brand">
+          <div className="brand-name">{agency}</div>
+          <div className="brand-divider"></div>
+          <div className="brand-doc">What to Expect</div>
+        </div>
+      </div>
+    </div>);
+
+}
+
+function Hero({ ticketPrice }) {
+  return (
+    <section className="hero" style={{ borderTop: 'none' }}>
+      <div className="container">
+        <div className="eyebrow">KNOW THE SYSTEM AND KNOW YOUR NUMBERS</div>
+        <h1 className="headline">
+          Here's exactly what happens<br />after we <em>turn the ads on.</em>
+        </h1>
+        <p className="lede">
+          No mystery. No marketing magic. Just a four-step funnel, four predictable phases,
+          and the simple math that turns daily ad spend into booked consultations and
+          high-ticket clients.
+        </p>
+
+        <div className="hero-stats">
+          <div className="hero-stat">
+            <div className="k">$250<span style={{ fontSize: 22, color: 'var(--muted)' }}>&nbsp;or less</span></div>
+            <div className="v">A healthy cost to book one consultation. We can still be profitable up to ~$400.</div>
+          </div>
+          <div className="hero-stat">
+            <div className="k">4 pages</div>
+            <div className="v">Opt-in → Webinar → Order → Schedule. Every visitor moves through the same four-step path.</div>
+          </div>
+          <div className="hero-stat">
+            <div className="k">4 phases</div>
+            <div className="v">Build. Launch. Measure. Optimize. A loop we run together until the numbers all light up green.</div>
+          </div>
+        </div>
+      </div>
+    </section>);
+
+}
+
+const FUNNEL_STEPS = [
+{
+  num: "01",
+  name: "Opt-in Page",
+  what: "A simple page that promises one thing: the webinar. The visitor trades an email for a seat."
+},
+{
+  num: "02",
+  name: "Webinar Page",
+  what: "The pre-recorded training that does the selling. By the end, the viewer wants to talk to you."
+},
+{
+  num: "03",
+  name: "Order Page",
+  what: "Where the viewer commits to a (small or $0) consultation deposit. This filters serious buyers."
+},
+{
+  num: "04",
+  name: "Schedule Page",
+  what: "They pick a time on your calendar. Now it's a booked consult — your closer takes it from here."
+}];
+
+
+function FunnelSection() {
+  return (
+    <section>
+      <div className="container">
+        <div className="section-head">
+          <div>
+            <div className="section-num">01 / Funnel</div>
+            <h2 className="title">Four pages. <em>One path.</em></h2>
+          </div>
+          <p className="section-sub">
+            Every cold visitor who clicks a Meta ad walks through the same four-step path.
+            Our job is to keep the drop-off small at every step.
+          </p>
+        </div>
+
+        <div className="funnel">
+          {FUNNEL_STEPS.map((s, i) =>
+          <div className="funnel-step" key={s.num}>
+              <div className="num">{s.num}</div>
+              <div className="pname">{s.name}</div>
+              <div className="pwhat">{s.what}</div>
+              {i < FUNNEL_STEPS.length - 1 &&
+            <div className="funnel-arrow">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </div>
+            }
+            </div>
+          )}
+        </div>
+
+        <div className="funnel-foot">
+          <span className="pill">Then</span>
+          <span>
+            On the consult, you (or a closer) sell the high-ticket program or offer.
+            That sale is what funds everything: ad spend, profit, and growth.
+          </span>
+        </div>
+      </div>
+    </section>);
+
+}
+
+const PHASES = [
+{
+  num: "01",
+  weeks: "Month 1–2",
+  name: "Build",
+  desc: "We architect the whole engine before a single ad dollar is spent. Quiet but critical.",
+  list: [
+  "Ads: copy & creative",
+  "Funnel: opt-in, webinar, order, schedule pages",
+  "Meta Ad account, tracking & pixels",
+  "Quality-check the full path end-to-end"]
+
+},
+{
+  num: "02",
+  weeks: "Month 2-3",
+  name: "Launch",
+  desc: "We flip the switch and start spending without trying to be perfect. Numbers are noisy. Don't panic — we're gathering data.",
+  list: [
+  "First ads go live at planned daily spend",
+  "Early #'s may be 1.5–2× target — that's normal",
+  "Meta learns which audiences convert"]
+
+},
+{
+  num: "03",
+  weeks: "Ongoing",
+  name: "Measure",
+  desc: "Every number in the funnel gets a red or green light. Greens stay. Reds become the to-do list.",
+  measure: true
+},
+{
+  num: "04",
+  weeks: "Ongoing",
+  name: "Optimize",
+  desc: "We turn reds into greens by making one specific change at a time. Then we measure again.",
+  fixes: [
+  { metric: "Unique outbound CTR", fix: "New hook variants + bolder thumbnail" },
+  { metric: "Cost per lead", fix: "Punchier opt-in headline, cut hero clutter" },
+  { metric: "Cost per booked consult", fix: "Tighten webinar first 5 min, sharpen offer" },
+  { metric: "Close rate", fix: "Closer script + objection drills" }]
+
+}];
+
+
+function PhasesSection() {
+  const measureGroups = [
+  {
+    head: "Ad #'s",
+    items: [
+    { state: 'green', label: 'Hook rate', target: '30%' },
+    { state: 'red', label: 'Unique outbound CTR', target: '2%' },
+    { state: 'green', label: 'Unique outbound CPC', target: '$2.50' },
+    { state: 'green', label: 'Hold rate', target: '12%' }]
+
+  },
+  {
+    head: "Funnel / webinar #'s",
+    items: [
+    { state: 'green', label: 'Opt-in rate', target: '40%' },
+    { state: 'red', label: 'Cost per lead', target: '$6.25' },
+    { state: 'green', label: 'Webinar conversion', target: '2.5%' },
+    { state: 'red', label: 'Cost per booked consult', target: '$250' }]
+
+  },
+  {
+    head: "Consult #'s",
+    items: [
+    { state: 'green', label: 'Show rate', target: '60%' },
+    { state: 'red', label: 'Close rate', target: '60%' }]
+
+  }];
+
+
+  return (
+    <section>
+      <div className="container">
+        <div className="section-head">
+          <div>
+            <div className="section-num">02 / Process</div>
+            <h2 className="title">Four phases — <em>then we loop.</em></h2>
+          </div>
+          <p className="section-sub">
+            Build it, launch it, measure it, fix it. The last two repeat forever — that's how
+            the numbers keep getting better instead of drifting.
+          </p>
+        </div>
+
+        <div className="phases">
+          {PHASES.map((p) =>
+          <div className="phase" key={p.num}>
+              <div className="pweeks">{p.weeks}</div>
+              <div className="pnum">{p.num}</div>
+              <div className="pttl">{p.name}</div>
+              <div className="pdesc">{p.desc}</div>
+
+              {p.list &&
+            <ul className="plist">
+                  {p.list.map((item, i) => <li key={i}>{item}</li>)}
+                </ul>
+            }
+
+              {p.fixes &&
+            <div className="fix-list">
+                  {p.fixes.map((f, i) =>
+              <div className="fix-item" key={i}>
+                      <div className="fix-track">
+                        <span className="mg-dot red"></span>
+                        <span className="fix-track-line"></span>
+                        <span className="mg-dot green"></span>
+                      </div>
+                      <div className="fix-content">
+                        <div className="fix-was">{f.metric}</div>
+                        <div className="fix-becomes">{f.fix}</div>
+                      </div>
+                    </div>
+              )}
+                </div>
+            }
+
+              {p.measure &&
+            <div className="mg-wrap">
+                  {measureGroups.map((g, gi) =>
+              <div className="mg-group" key={gi}>
+                      <div className="mg-head">{g.head}</div>
+                      {g.items.map((it, ii) =>
+                <div className="mg-row" key={ii}>
+                          <span className={`mg-dot ${it.state}`}></span>
+                          <span className="mg-label">{it.label}</span>
+                          <span className="mg-target">{it.target}</span>
+                        </div>
+                )}
+                    </div>
+              )}
+                  <div className="mg-foot">
+                    <b>But —</b> ROAS rules them all. A red light isn't a death sentence
+                    if the ROAS is healthy.
+                  </div>
+                </div>
+            }
+            </div>
+          )}
+        </div>
+
+        <div className="your-turn">
+          <div className="yt-left">
+            <span className="yt-tag">When it's your turn</span>
+            <div className="yt-title">Speed <em>is the multiplier.</em></div>
+          </div>
+          <div className="yt-body">
+            <p>
+              Some optimizations land on <b>our</b> shoulders — audience tweaks, budget shifts,
+              landing-page copy. Those happen fast.
+            </p>
+            <p>
+              Others land on <b>yours</b> — a new video ad, a re-recorded webinar segment,
+              a fresh offer hook. <b>The sooner you turn those around, the sooner we can
+              push your numbers higher.</b> Every day of delay is a day the engine runs at
+              yesterday's performance instead of tomorrow's.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>);
+
+}
+
+// ─── Calculator ─────────────────────────────────────────────────────────────
+
+const PRESETS = {
+  starter: { dailySpend: 50, cpa: 250, showRate: 50, closeRate: 50, label: "Starter · $50/day" },
+  growth: { dailySpend: 150, cpa: 250, showRate: 50, closeRate: 50, label: "Growth · $150/day" },
+  engine: { dailySpend: 300, cpa: 250, showRate: 60, closeRate: 60, label: "Engine · $300/day" }
+};
+
+function CalculatorSection({ ticketPrice, setTicketPrice }) {
+  const [dailySpend, setDailySpend] = useState(50);
+  const [cpa, setCpa] = useState(250);
+  const [showRate, setShowRate] = useState(50);
+  const [closeRate, setCloseRate] = useState(50);
+  const [activePreset, setActivePreset] = useState("starter");
+
+  const r = useMemo(
+    () => calc({ dailySpend, cpa, showRate, closeRate, ticketPrice }),
+    [dailySpend, cpa, showRate, closeRate, ticketPrice]
+  );
+
+  function applyPreset(key) {
+    const p = PRESETS[key];
+    setDailySpend(p.dailySpend);
+    setCpa(p.cpa);
+    setShowRate(p.showRate);
+    setCloseRate(p.closeRate);
+    setActivePreset(key);
+  }
+
+  function onChange(setter, val) {
+    setter(val);
+    setActivePreset(null);
+  }
+
+  return (
+    <section>
+      <div className="container">
+        <div className="section-head">
+          <div>
+            <div className="section-num">03 / The math</div>
+            <h2 className="title">If we move <em>any lever</em>, here's what comes out.</h2>
+          </div>
+          <p className="section-sub">
+            Drag the sliders — daily spend, CPA, show-up, close rate, and your
+            high-ticket price. Every output updates instantly so there are no surprises.
+          </p>
+        </div>
+
+        <div className="calc">
+          <div className="calc-inputs">
+            <h3>The five levers</h3>
+
+            <div className="input-row">
+              <label><span className="lk">Daily ad spend</span><span className="lv">{fmtMoney(dailySpend)}/day</span></label>
+              <input type="range" min="25" max="1000" step="25" value={dailySpend}
+              onChange={(e) => onChange(setDailySpend, +e.target.value)} />
+            </div>
+
+            <div className="input-row">
+              <label><span className="lk">Cost per booked consult</span><span className="lv">{fmtMoney(cpa)}</span></label>
+              <input type="range" min="100" max="500" step="10" value={cpa}
+              onChange={(e) => onChange(setCpa, +e.target.value)} />
+            </div>
+
+            <div className="input-row">
+              <label><span className="lk">Show-up rate</span><span className="lv">{showRate}%</span></label>
+              <input type="range" min="20" max="90" step="5" value={showRate}
+              onChange={(e) => onChange(setShowRate, +e.target.value)} />
+            </div>
+
+            <div className="input-row">
+              <label><span className="lk">Close rate (on shows)</span><span className="lv">{closeRate}%</span></label>
+              <input type="range" min="10" max="80" step="5" value={closeRate}
+              onChange={(e) => onChange(setCloseRate, +e.target.value)} />
+            </div>
+
+            <div className="input-row">
+              <label><span className="lk">High-ticket price</span><span className="lv">{fmtMoney(ticketPrice)}</span></label>
+              <input type="range" min="2000" max="25000" step="500" value={ticketPrice}
+              onChange={(e) => setTicketPrice(+e.target.value)} />
+            </div>
+
+            <div className="preset-row">
+              {Object.entries(PRESETS).map(([k, p]) =>
+              <button
+                key={k}
+                className={`preset-btn ${activePreset === k ? 'active' : ''}`}
+                onClick={() => applyPreset(k)}>
+                
+                  {k}
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div>
+            <div className="calc-output">
+              <div className="out-row">
+                <div className="ok">
+                  <span className="ok-main">Weekly ad spend</span>
+                  <span className="ok-sub">{fmtMoney(dailySpend)}/day × 7 days</span>
+                </div>
+                <div className="ov">{fmtMoney(r.weeklySpend)}</div>
+              </div>
+
+              <div className="out-row">
+                <div className="ok">
+                  <span className="ok-main">Consults booked / week</span>
+                  <span className="ok-sub">Weekly spend ÷ {fmtMoney(cpa)} CPA</span>
+                </div>
+                <div className="ov">{fmtNum(r.consultsWeek)}</div>
+              </div>
+
+              <div className="out-row">
+                <div className="ok">
+                  <span className="ok-main">Shows / week</span>
+                  <span className="ok-sub">{showRate}% of booked consults show up</span>
+                </div>
+                <div className="ov">{fmtNum(r.showsWeek)}</div>
+              </div>
+
+              <div className="out-row feature">
+                <div className="ok">
+                  <span className="ok-main">High-ticket sales / week</span>
+                  <span className="ok-sub">{closeRate}% of shows say yes</span>
+                </div>
+                <div className="ov">{fmtNum(r.salesWeek, 2)}</div>
+              </div>
+
+              <div className="out-row">
+                <div className="ok">
+                  <span className="ok-main">Sales / month</span>
+                  <span className="ok-sub">~4.33 weeks per month</span>
+                </div>
+                <div className="ov">{fmtNum(r.salesMonth)}</div>
+              </div>
+
+              <div className="out-row big">
+                <div className="ok">
+                  <span className="ok-main">Revenue / year</span>
+                  <span className="ok-sub">At {fmtMoney(ticketPrice)} per high-ticket sale</span>
+                </div>
+                <div className="ov">{fmtMoney(r.revYear)}</div>
+              </div>
+            </div>
+
+            <div className="calc-foot">
+              ROAS at these numbers: <b style={{ color: 'var(--clay)' }}>{r.roas.toFixed(1)}x</b> &nbsp;·&nbsp;
+              Projected annual profit (revenue minus ad spend, before fulfillment costs): <b>{fmtMoney(r.profit)}</b>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>);
+
+}
+
+// ─── Scenarios ──────────────────────────────────────────────────────────────
+
+function ScenariosSection({ ticketPrice }) {
+  const scenarios = [
+  { label: "The test", name: "Starter", tag: "Just turned the ads on. We're proving the funnel works.",
+    i: { dailySpend: 50, cpa: 250, showRate: 50, closeRate: 50 }, featured: false },
+  { label: "Pouring fuel on it", name: "Growth", tag: "CPA is holding. Time to scale spend — proportional results follow.",
+    i: { dailySpend: 150, cpa: 250, showRate: 50, closeRate: 50 }, featured: false },
+  { label: "7-figure engine", name: "Engine", tag: "Optimized show + close rates. Scaled spend. Same predictable math.",
+    i: { dailySpend: 400, cpa: 250, showRate: 60, closeRate: 60 }, featured: true }];
+
+
+  return (
+    <section>
+      <div className="container">
+        <div className="section-head">
+          <div>
+            <div className="section-num">04 / Scenarios</div>
+            <h2 className="title">From <em>first dollar</em> to <em>$1M/year</em>.</h2>
+          </div>
+          <p className="section-sub">
+            Same funnel. Same math. The only things that change are how much we spend and how
+            well-tuned the conversions are.
+          </p>
+        </div>
+
+        <div className="scenarios">
+          {scenarios.map((s) => {
+            const r = calc({ ...s.i, ticketPrice });
+            return (
+              <div key={s.name} className={`scn ${s.featured ? 'featured' : ''}`}>
+                <div className="label">{s.label}</div>
+                <div className="name">{s.name}</div>
+                <div className="tag">{s.tag}</div>
+
+                <div className="iputs">
+                  <div><span>Daily spend</span><span>{fmtMoney(s.i.dailySpend)}</span></div>
+                  <div><span>Cost per consult</span><span>{fmtMoney(s.i.cpa)}</span></div>
+                  <div><span>Show rate</span><span>{s.i.showRate}%</span></div>
+                  <div><span>Close rate</span><span>{s.i.closeRate}%</span></div>
+                </div>
+
+                <div className="opts">
+                  <div className="big">{fmtMoney(r.revYear)}</div>
+                  <div className="biglabel">Revenue per year</div>
+                  <div className="extras">
+                    <div>
+                      <div className="ex-v">{fmtNum(r.salesMonth)}</div>
+                      <div className="ex-l">Sales / month</div>
+                    </div>
+                    <div>
+                      <div className="ex-v">{fmtNum(r.consultsWeek)}</div>
+                      <div className="ex-l">Consults / week</div>
+                    </div>
+                    <div>
+                      <div className="ex-v">{r.roas.toFixed(1)}x</div>
+                      <div className="ex-l">ROAS</div>
+                    </div>
+                  </div>
+                </div>
+              </div>);
+
+          })}
+        </div>
+      </div>
+    </section>);
+
+}
+
+// ─── Engine moment ──────────────────────────────────────────────────────────
+
+// Back-solve: given target annual revenue and ticket price (and tuned
+// conversion assumptions), what daily ad spend does it take?
+function solveEngine({ targetRevenue, ticketPrice, cpa = 250, showRate = 60, closeRate = 60 }) {
+  const salesYear = targetRevenue / ticketPrice;
+  const salesMonth = salesYear / 12;
+  const salesWeek = salesYear / 52;
+  const consultsYear = salesYear / (showRate / 100 * (closeRate / 100));
+  const consultsWeek = consultsYear / 52;
+  const annualSpend = consultsYear * cpa;
+  const weeklySpend = annualSpend / 52;
+  const dailySpend = annualSpend / 365;
+  const profit = targetRevenue - annualSpend;
+  const roas = targetRevenue / annualSpend;
+  return {
+    salesYear, salesMonth, salesWeek,
+    consultsYear, consultsWeek,
+    annualSpend, weeklySpend, dailySpend,
+    profit, roas, cpa, showRate, closeRate
+  };
+}
+
+function EngineSection({ ticketPrice, targetRevenue }) {
+  const r = solveEngine({ targetRevenue, ticketPrice });
+  const targetLabel = targetRevenue >= 1_000_000 ?
+  `$${(targetRevenue / 1_000_000).toFixed(targetRevenue % 1_000_000 === 0 ? 0 : 1)}M` :
+  `$${Math.round(targetRevenue / 1000)}K`;
+
+  return (
+    <section className="engine">
+      <div className="container">
+        <div className="eyebrow">The endgame</div>
+        <h2 className="title">When the numbers <em></em> line up,<br />you have a <em>7-figure engine.</em></h2>
+        <p className="engine-sub">
+          At a {fmtMoney(ticketPrice)} ticket targeting <b style={{ color: 'var(--clay-soft)' }}>{targetLabel}/year</b>,
+          here's exactly what the math looks like. Change the inputs in Tweaks and every number recalculates.
+        </p>
+
+        <div className="engine-math">
+          <div className="em-step">
+            <div className="em-k">Spend</div>
+            <div className="em-v">{fmtMoney(r.dailySpend)}<span style={{ fontSize: 18, color: 'rgba(255,255,255,0.5)' }}>/day</span></div>
+            <div className="em-d">≈ {fmtMoney(r.annualSpend)} per year in Meta ads</div>
+          </div>
+          <div className="em-step">
+            <div className="em-k">Consults</div>
+            <div className="em-v">{fmtNum(r.consultsWeek)}<span style={{ fontSize: 18, color: 'rgba(255,255,255,0.5)' }}>/week</span></div>
+            <div className="em-d">{fmtMoney(r.weeklySpend)} weekly ÷ ${r.cpa} each</div>
+          </div>
+          <div className="em-step">
+            <div className="em-k">Sales</div>
+            <div className="em-v">{fmtNum(r.salesMonth)}<span style={{ fontSize: 18, color: 'rgba(255,255,255,0.5)' }}>/month</span></div>
+            <div className="em-d">{r.showRate}% show × {r.closeRate}% close on consults</div>
+          </div>
+          <div className="em-step">
+            <div className="em-k">Revenue</div>
+            <div className="em-v accent">{fmtMoney(targetRevenue)}</div>
+            <div className="em-d">At {fmtMoney(ticketPrice)} per program sold</div>
+          </div>
+          <div className="em-step">
+            <div className="em-k">Return</div>
+            <div className="em-v accent">{r.roas.toFixed(1)}x</div>
+            <div className="em-d">{fmtMoney(r.profit)} above ad spend</div>
+          </div>
+        </div>
+
+        <div className="engine-foot">
+          <div className="engine-quote">
+            Predictable inputs in. Predictable outputs out. That is the entire promise of a
+            properly-built paid acquisition engine.
+          </div>
+          <div className="engine-sig">
+            Build · Launch · Measure · Optimize<br />
+            <span style={{ color: 'var(--clay-soft)' }}>Then scale.</span>
+          </div>
+        </div>
+      </div>
+    </section>);
+
+}
+
+// ─── FAQ ────────────────────────────────────────────────────────────────────
+
+const FAQ = [
+{
+  q: "How long until I see my first consult?",
+  a: "Usually within 7-10 days of launch. The first ones may cost more than target — that's the algorithm learning."
+},
+{
+  q: "What if my CPA is higher than $250?",
+  a: "We optimize, in order: ad creative, then opt-in page, then webinar hook, then offer. We can stay profitable up to ~$300 CPA."
+},
+{
+  q: "Why do show rates and close rates matter so much?",
+  a: "They're multipliers. Going from 40% to 60% show rate is a 50% increase in real sales — without spending an extra dollar."
+},
+{
+  q: "When can we scale spend?",
+  a: "When CPA is at or below target for 7+ consecutive days. We scale in 20-30% increments, never doubling overnight."
+},
+{
+  q: "What's NOT on this page?",
+  a: "Fulfillment cost, sales-team comp, payment processing fees."
+},
+{
+  q: "What do I need to do?",
+  a: "Take the consults. Close well. Send us creative assets when we ask. "
+}];
+
+
+function FAQSection() {
+  return (
+    <section className="faq" style={{ borderBottom: 'none' }}>
+      <div className="container">
+        <div className="section-head">
+          <div>
+            <div className="section-num">05 / Questions</div>
+            <h2 className="title">A few things <em>worth knowing.</em></h2>
+          </div>
+        </div>
+
+        <div className="faq-grid">
+          {FAQ.map((f, i) =>
+          <div className="faq-item" key={i}>
+              <h4>{f.q}</h4>
+              <p>{f.a}</p>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>);
+
+}
+
+// ─── App ────────────────────────────────────────────────────────────────────
+
+function App() {
+  const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+
+  return (
+    <div>
+      <TopBar agency={t.agencyName} client={t.clientName} />
+      <Hero ticketPrice={t.ticketPrice} />
+      <FunnelSection />
+      <PhasesSection />
+      <CalculatorSection ticketPrice={t.ticketPrice} setTicketPrice={(v) => setTweak('ticketPrice', v)} />
+      <ScenariosSection ticketPrice={t.ticketPrice} />
+      <EngineSection ticketPrice={t.ticketPrice} targetRevenue={t.targetRevenue} />
+      <FAQSection />
+      <footer>
+        <div className="container">
+          <div>{t.agencyName} · Client expectations one-pager</div>
+          <div>Numbers update based on the high-ticket price set in Tweaks ({fmtMoney(t.ticketPrice)})</div>
+        </div>
+      </footer>
+
+      <TweaksPanel>
+        <TweakSection label="Your numbers" />
+        <TweakSlider
+          label="High-ticket price"
+          value={t.ticketPrice}
+          min={2000} max={25000} step={500}
+          unit="$"
+          onChange={(v) => setTweak('ticketPrice', v)} />
+        
+        <TweakSlider
+          label="Target revenue / yr"
+          value={t.targetRevenue}
+          min={250000} max={5000000} step={50000}
+          unit="$"
+          onChange={(v) => setTweak('targetRevenue', v)} />
+        
+        <TweakSection label="Branding" />
+        <TweakText
+          label="Agency name"
+          value={t.agencyName}
+          onChange={(v) => setTweak('agencyName', v)} />
+        
+        <TweakText
+          label="Client name"
+          value={t.clientName}
+          onChange={(v) => setTweak('clientName', v)} />
+        
+      </TweaksPanel>
+    </div>);
+
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
