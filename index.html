@@ -144,7 +144,6 @@
     padding: 28px 22px; border-radius: 4px;
     display: flex; flex-direction: column; min-height: 400px;
   }
-  .phase .pweeks { font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
   .phase .pnum { font-family: 'Instrument Serif', serif; font-size: 48px; line-height: 1; color: var(--clay); margin-bottom: 6px; }
   .phase .pttl { font-family: 'Instrument Serif', serif; font-size: 26px; line-height: 1.05; margin-bottom: 14px; }
   .phase .pdesc { font-size: 13px; color: var(--ink-soft); line-height: 1.5; margin-bottom: 18px; }
@@ -511,7 +510,7 @@ function FunnelSection() {
 /* ─── Phases ─── */
 const PHASES = [
   {
-    num: "01", weeks: "Month 1–2", name: "Build",
+    num: "01", name: "Build",
     desc: "We architect the whole engine before a single ad dollar is spent. Quiet but critical.",
     list: [
       "Ads: copy & creative",
@@ -521,7 +520,7 @@ const PHASES = [
     ],
   },
   {
-    num: "02", weeks: "Month 2-3", name: "Launch",
+    num: "02", name: "Launch",
     desc: "We flip the switch and start spending without trying to be perfect. Numbers are noisy. Don't panic — we're gathering data.",
     list: [
       "First ads go live at planned daily spend",
@@ -530,12 +529,12 @@ const PHASES = [
     ],
   },
   {
-    num: "03", weeks: "Ongoing", name: "Measure",
+    num: "03", name: "Measure",
     desc: "Every number in the funnel gets a red or green light. Greens stay. Reds become the to-do list.",
     measure: true,
   },
   {
-    num: "04", weeks: "Ongoing", name: "Optimize",
+    num: "04", name: "Optimize",
     desc: "We turn reds into greens by making one specific change at a time. Then we measure again.",
     fixes: [
       { metric: "Unique outbound CTR",      fix: "New hook variants + bolder thumbnail" },
@@ -592,7 +591,6 @@ function PhasesSection() {
         <div className="phases">
           {PHASES.map((p) => (
             <div className="phase" key={p.num}>
-              <div className="pweeks">{p.weeks}</div>
               <div className="pnum">{p.num}</div>
               <div className="pttl">{p.name}</div>
               <div className="pdesc">{p.desc}</div>
