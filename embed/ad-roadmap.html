@@ -1,0 +1,19 @@
+<style>
+.cliniciq-embed-wrap { width: 100%; margin: 0 auto; }
+.cliniciq-embed-wrap iframe { width: 100%; border: 0; display: block; min-height: 100vh; }
+</style>
+<div class="cliniciq-embed-wrap">
+<iframe id="cliniciq-roadmap" src="https://ryancoleiq.github.io/NichePicker/?v=mobile-20261014" title="What to Expect — Clinic IQ" scrolling="auto" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</div>
+<script>
+(function () {
+  var iframe = document.getElementById('cliniciq-roadmap');
+  if (!iframe) return;
+  window.addEventListener('message', function (event) {
+    if (event.origin !== 'https://ryancoleiq.github.io' || event.source !== iframe.contentWindow) return;
+    var data = event.data;
+    if (!data || data.type !== 'cliniciq-roadmap-height' || typeof data.height !== 'number' || !Number.isFinite(data.height) || data.height < 1 || data.height > 100000) return;
+    iframe.style.height = Math.ceil(data.height) + 'px';
+  });
+})();
+</script>
