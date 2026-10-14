@@ -296,11 +296,6 @@
   .engine-quote::before { content: '"'; font-size: 64px; color: var(--clay-soft); line-height: 0; vertical-align: -16px; margin-right: 8px; }
   .engine-sig { text-align: right; font-size: 12px; color: rgba(250, 246, 236, 0.5); letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.8; }
 
-  /* ─── FAQ ─── */
-  .faq { padding: 96px 0; }
-  .faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 56px; }
-  .faq-item h4 { font-family: 'Instrument Serif', serif; font-size: 22px; margin-bottom: 8px; line-height: 1.2; }
-  .faq-item p { font-size: 14px; color: var(--ink-soft); line-height: 1.55; }
 
   footer { border-top: 1px solid var(--line); padding: 32px 0; font-size: 12px; color: var(--muted); }
   footer .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
@@ -349,7 +344,7 @@
   }
   @media (max-width: 900px) {
     .container { padding: 0 24px; }
-    .funnel, .scenarios, .engine-math, .faq-grid, .engine-foot { grid-template-columns: 1fr; }
+    .funnel, .scenarios, .engine-math, .engine-foot { grid-template-columns: 1fr; }
     .phases { grid-template-columns: 1fr; }
     .calc { grid-template-columns: 1fr; gap: 32px; }
     .hero-stats { grid-template-columns: 1fr; gap: 24px; }
@@ -387,7 +382,7 @@
   }
   @media (max-width: 600px) {
     .container { padding: 0 20px; }
-    section, .faq { padding: 56px 0; }
+    section { padding: 56px 0; }
     .hero { padding: 52px 0 44px; }
     .topbar { padding: 16px 0; }
     .brand { min-width: 0; align-items: center; }
@@ -442,8 +437,6 @@
     .engine-foot { margin-top: 32px; gap: 28px; }
     .engine-quote { font-size: 26px; }
     .engine-sig { text-align: left; }
-    .faq-grid { gap: 28px; }
-    .faq-item p { font-size: 15px; }
     .twk-field { height: 44px; font-size: 16px; }
     .twk-lbl { flex-wrap: wrap; gap: 4px 12px; }
     footer { padding: 28px 0; }
@@ -1052,45 +1045,6 @@ function EngineSection({ ticketPrice, targetRevenue }) {
   );
 }
 
-/* ─── FAQ ─── */
-const FAQ_ITEMS = [
-  { q: "How long until I see my first consult?",
-    a: "Usually within 7–10 days of launch. The first ones may cost more than target — that's the algorithm learning." },
-  { q: "What if my CPA is higher than $250?",
-    a: "We optimize, in order: ad creative, then opt-in page, then webinar hook, then offer. We can stay profitable up to ~$300 CPA." },
-  { q: "Why do show rates and close rates matter so much?",
-    a: "They're multipliers. Going from 40% to 60% show rate is a 50% increase in real sales — without spending an extra dollar." },
-  { q: "When can we scale spend?",
-    a: "When CPA is at or below target for 7+ consecutive days. We scale in 20–30% increments, never doubling overnight." },
-  { q: "What's NOT on this page?",
-    a: "Fulfillment cost, sales-team comp, payment processing fees." },
-  { q: "What do I need to do?",
-    a: "Take the consults. Close well. Send us creative assets when we ask." },
-];
-
-function FAQSection() {
-  return (
-    <section className="faq" style={{ borderBottom: 'none' }}>
-      <div className="container">
-        <div className="section-head">
-          <div>
-            <div className="section-num">05 / Questions</div>
-            <h2 className="title">A few things <em>worth knowing.</em></h2>
-          </div>
-        </div>
-        <div className="faq-grid">
-          {FAQ_ITEMS.map((f, i) => (
-            <div className="faq-item" key={i}>
-              <h4>{f.q}</h4>
-              <p>{f.a}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* ─── Tweaks Panel ─── */
 function TweaksPanel({ open, onClose, agency, setAgency, ticketPrice, setTicketPrice, targetRevenue, setTargetRevenue }) {
   const dragRef = useRef(null);
@@ -1217,7 +1171,6 @@ function App() {
       <CalculatorSection ticketPrice={ticketPrice} setTicketPrice={setTicketPrice} />
       <ScenariosSection  ticketPrice={ticketPrice} />
       <EngineSection     ticketPrice={ticketPrice} targetRevenue={targetRevenue} />
-      <FAQSection />
 
       <footer>
         <div className="container">
